@@ -13,7 +13,7 @@
     <meta name="keywords" content="AI Reels Script Generator, Gujarati Reels Script, Hindi Shorts Script, YouTube Shorts Script AI, Free Sound Effects, Meme Download">
     <meta name="robots" content="index, follow">
 
-    <!-- Open Graph (WhatsApp / Social Share Preview) -->
+    <!-- Open Graph -->
     <meta property="og:title" content="🎬 AI Mega Creator Studio (Free)">
     <meta property="og:description" content="Generate Reels/Shorts script, editing guide, sounds, memes, thumbnail & hashtags in one click!">
     <meta property="og:type" content="website">
@@ -67,6 +67,26 @@
             transform: translateY(-2px);
             box-shadow: 0 8px 20px rgba(124, 58, 237, 0.35);
             color: white;
+        }
+        .topic-chip {
+            cursor: pointer;
+            border: 1px solid rgba(99, 102, 241, 0.35);
+            background-color: rgba(99, 102, 241, 0.08);
+            color: #4f46e5;
+            border-radius: 20px;
+            padding: 5px 13px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .topic-chip:hover {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: transparent;
+        }
+        [data-bs-theme="dark"] .topic-chip {
+            color: #a5b4fc;
+            background-color: rgba(99, 102, 241, 0.2);
         }
         .nav-pills .nav-link {
             border-radius: 10px;
@@ -130,6 +150,25 @@
             color: #0f172a;
             background-color: white;
         }
+        /* Teleprompter Overlay */
+        #teleprompterOverlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #000000;
+            color: #ffffff;
+            z-index: 9999;
+            flex-direction: column;
+        }
+        #teleprompterScrollArea {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12vh 8vw 40vh 8vw;
+            font-size: 2rem;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            text-align: center;
+        }
     </style>
 </head>
 <body>
@@ -142,14 +181,18 @@
                 <i class="bi bi-stars"></i> All-in-One Creator Studio
             </span>
             
-            <div class="d-flex align-items-center gap-2">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <!-- Saved History Button -->
+                <button class="btn btn-light btn-sm rounded-pill px-3 fw-semibold text-primary" data-bs-toggle="offcanvas" data-bs-target="#historyDrawer" onclick="renderHistory()">
+                    <i class="bi bi-clock-history"></i> <span data-i18n="btn_history">History</span> (<span id="historyCount">0</span>)
+                </button>
+
                 <!-- Website UI Language Selector -->
                 <div class="d-flex align-items-center">
-                    <i class="bi bi-globe2 me-1"></i>
                     <select id="uiLangSelect" class="form-select form-select-sm rounded-pill lang-select" onchange="changeUILanguage(this.value)">
-                        <option value="gu">ગુજરાતી</option>
-                        <option value="hi">हिंदी</option>
-                        <option value="en">English</option>
+                        <option value="gu">🌐 ગુજરાતી</option>
+                        <option value="hi">🌐 हिंदी</option>
+                        <option value="en">🌐 English</option>
                     </select>
                 </div>
 
@@ -187,34 +230,40 @@
                         </label>
                         <textarea name="topic" id="topicInput" rows="2" class="form-control form-control-lg" 
                                   placeholder="દા.ત., મમ્મી જ્યારે પરીક્ષાનું રિઝલ્ટ પૂછે ત્યારે... અથવા મોબાઈલની બેટરી 1% હોય ત્યારની હાલત" required>{{ form_data.get('topic', '') }}</textarea>
+                        
+                        <!-- Quick Topic Chips -->
+                        <div class="mt-2 d-flex flex-wrap align-items-center gap-2" id="quickChipsContainer">
+                            <small class="text-muted fw-semibold"><i class="bi bi-lightning-charge-fill text-warning"></i> <span data-i18n="quick_ideas">ઝડપી આઈડિયા:</span></small>
+                            <div id="chipsList" class="d-flex flex-wrap gap-2"></div>
+                        </div>
                     </div>
 
                     <div class="row g-3 mb-3">
                         <div class="col-md-4">
                             <label class="form-label fw-semibold"><i class="bi bi-phone"></i> <span data-i18n="label_platform">પ્લેટફોર્મ</span></label>
                             <select name="platform" class="form-select">
-                                <option value="Instagram Reels">Instagram Reels (9:16)</option>
-                                <option value="YouTube Shorts">YouTube Shorts (9:16)</option>
-                                <option value="YouTube Long Video">YouTube Video (16:9)</option>
+                                <option value="Instagram Reels" {% if form_data.get('platform') == 'Instagram Reels' %}selected{% endif %}>Instagram Reels (9:16)</option>
+                                <option value="YouTube Shorts" {% if form_data.get('platform') == 'YouTube Shorts' %}selected{% endif %}>YouTube Shorts (9:16)</option>
+                                <option value="YouTube Long Video" {% if form_data.get('platform') == 'YouTube Long Video' %}selected{% endif %}>YouTube Video (16:9)</option>
                             </select>
                         </div>
 
                         <div class="col-md-4">
                             <label class="form-label fw-semibold"><i class="bi bi-stopwatch"></i> <span data-i18n="label_duration">વિડિયોની લંબાઈ</span></label>
                             <select name="duration" class="form-select">
-                                <option value="15 થી 20 સેકન્ડ">15 - 20 Sec</option>
-                                <option value="30 થી 45 સેકન્ડ" selected>30 - 45 Sec</option>
-                                <option value="60 થી 90 સેકન્ડ">60 - 90 Sec</option>
+                                <option value="15 થી 20 સેકન્ડ" {% if form_data.get('duration') == '15 થી 20 સેકન્ડ' %}selected{% endif %}>15 - 20 Sec</option>
+                                <option value="30 થી 45 સેકન્ડ" {% if not form_data.get('duration') or form_data.get('duration') == '30 થી 45 સેકન્ડ' %}selected{% endif %}>30 - 45 Sec</option>
+                                <option value="60 થી 90 સેકન્ડ" {% if form_data.get('duration') == '60 થી 90 સેકન્ડ' %}selected{% endif %}>60 - 90 Sec</option>
                             </select>
                         </div>
 
                         <div class="col-md-4">
                             <label class="form-label fw-semibold"><i class="bi bi-translate"></i> <span data-i18n="label_script_lang">સ્ક્રિપ્ટની ભાષા</span></label>
                             <select name="language" id="scriptLangSelect" class="form-select">
-                                <option value="ગુજરાતી (Gujarati)" selected>ગુજરાતી (Gujarati)</option>
-                                <option value="કાઠિયાવાડી / દેશી ગુજરાતી">કાઠિયાવાડી / દેશી ગુજરાતી</option>
-                                <option value="હિન્દી (Hindi)">हिंदी (Hindi)</option>
-                                <option value="અંગ્રેજી (English)">English</option>
+                                <option value="ગુજરાતી (Gujarati)" {% if not form_data.get('language') or form_data.get('language') == 'ગુજરાતી (Gujarati)' %}selected{% endif %}>ગુજરાતી (Gujarati)</option>
+                                <option value="કાઠિયાવાડી / દેશી ગુજરાતી" {% if form_data.get('language') == 'કાઠિયાવાડી / દેશી ગુજરાતી' %}selected{% endif %}>કાઠિયાવાડી / દેશી ગુજરાતી</option>
+                                <option value="હિન્દી (Hindi)" {% if form_data.get('language') == 'હિન્દી (Hindi)' %}selected{% endif %}>हिंदी (Hindi)</option>
+                                <option value="અંગ્રેજી (English)" {% if form_data.get('language') == 'અંગ્રેજી (English)' %}selected{% endif %}>English</option>
                             </select>
                         </div>
                     </div>
@@ -223,19 +272,19 @@
                         <div class="col-md-6">
                             <label class="form-label fw-semibold"><i class="bi bi-emoji-laughing"></i> <span data-i18n="label_tone">વિડિયોનો અંદાજ (Tone)</span></label>
                             <select name="tone" class="form-select">
-                                <option value="કોમેડી અને મનોરંજક" data-i18n="opt_comedy" selected>કોમેડી અને મનોરંજક</option>
-                                <option value="મોટિવેશનલ અને જોશીલો" data-i18n="opt_motivational">મોટિવેશનલ અને જોશીલો</option>
-                                <option value="માહિતીપ્રદ અને સરળ" data-i18n="opt_informative">માહિતીપ્રદ અને સરળ</option>
-                                <option value="ઈમોશનલ અને ફેમિલી ડ્રામા" data-i18n="opt_emotional">ઈમોશનલ અને ફેમિલી ડ્રામા</option>
+                                <option value="કોમેડી અને મનોરંજક" data-i18n="opt_comedy" {% if not form_data.get('tone') or form_data.get('tone') == 'કોમેડી અને મનોરંજક' %}selected{% endif %}>કોમેડી અને મનોરંજક</option>
+                                <option value="મોટિવેશનલ અને જોશીલો" data-i18n="opt_motivational" {% if form_data.get('tone') == 'મોટિવેશનલ અને જોશીલો' %}selected{% endif %}>મોટિવેશનલ અને જોશીલો</option>
+                                <option value="માહિતીપ્રદ અને સરળ" data-i18n="opt_informative" {% if form_data.get('tone') == 'માહિતીપ્રદ અને સરળ' %}selected{% endif %}>માહિતીપ્રદ અને સરળ</option>
+                                <option value="ઈમોશનલ અને ફેમિલી ડ્રામા" data-i18n="opt_emotional" {% if form_data.get('tone') == 'ઈમોશનલ અને ફેમિલી ડ્રામા' %}selected{% endif %}>ઈમોશનલ અને ફેમિલી ડ્રામા</option>
                             </select>
                         </div>
 
                         <div class="col-md-6">
                             <label class="form-label fw-semibold"><i class="bi bi-people"></i> <span data-i18n="label_chars">પાત્રોની સંખ્યા</span></label>
                             <select name="characters" class="form-select">
-                                <option value="ફક્ત 1 વ્યક્તિ (Solo)" data-i18n="opt_solo">ફક્ત 1 વ્યક્તિ (Solo)</option>
-                                <option value="2 પાત્રો (દા.ત. મમ્મી અને દીકરો)" data-i18n="opt_duo" selected>2 પાત્રો (દા.ત. મમ્મી-દીકરો)</option>
-                                <option value="3 કે તેથી વધુ પાત્રો" data-i18n="opt_group">3 કે તેથી વધુ પાત્રો</option>
+                                <option value="ફક્ત 1 વ્યક્તિ (Solo)" data-i18n="opt_solo" {% if form_data.get('characters') == 'ફક્ત 1 વ્યક્તિ (Solo)' %}selected{% endif %}>ફક્ત 1 વ્યક્તિ (Solo)</option>
+                                <option value="2 પાત્રો (દા.ત. મમ્મી અને દીકરો)" data-i18n="opt_duo" {% if not form_data.get('characters') or form_data.get('characters') == '2 પાત્રો (દા.ત. મમ્મી અને દીકરો)' %}selected{% endif %}>2 પાત્રો (દા.ત. મમ્મી-દીકરો)</option>
+                                <option value="3 કે તેથી વધુ પાત્રો" data-i18n="opt_group" {% if form_data.get('characters') == '3 કે તેથી વધુ પાત્રો' %}selected{% endif %}>3 કે તેથી વધુ પાત્રો</option>
                             </select>
                         </div>
                     </div>
@@ -250,6 +299,14 @@
                 <!-- AI Results Section -->
                 {% if data %}
                 <hr class="my-4">
+
+                <!-- Top Action Bar: Full Kit Download -->
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 p-3 rounded-4 bg-body-tertiary">
+                    <span class="fw-bold text-success"><i class="bi bi-check-circle-fill"></i> <span data-i18n="kit_ready">તમારી કન્ટેન્ટ કિટ તૈયાર છે!</span></span>
+                    <button class="btn btn-success btn-sm fw-bold rounded-pill px-3" onclick="downloadFullKit()">
+                        <i class="bi bi-file-earmark-arrow-down-fill"></i> <span data-i18n="btn_download_kit">સંપૂર્ણ કિટ ડાઉનલોડ કરો (.TXT)</span>
+                    </button>
+                </div>
                 
                 <!-- 5 Navigation Tabs -->
                 <ul class="nav nav-pills mb-4" id="creatorTabs" role="tablist">
@@ -287,7 +344,10 @@
                     <div class="tab-pane fade show active" id="tab-script">
                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                             <span class="badge bg-warning text-dark fs-6">🎯 Hook: {{ data.hook }}</span>
-                            <div class="d-flex gap-2">
+                            <div class="d-flex flex-wrap gap-2">
+                                <button class="btn btn-sm btn-dark" onclick="openTeleprompter()">
+                                    <i class="bi bi-camera-reels-fill"></i> <span data-i18n="btn_teleprompter">શૂટિંગ મોડ</span>
+                                </button>
                                 <button class="btn btn-sm btn-outline-primary" onclick="copyText('fullScriptBox')">
                                     <i class="bi bi-clipboard"></i> <span data-i18n="btn_copy">કોપી</span>
                                 </button>
@@ -438,17 +498,62 @@
     </div>
 </div>
 
+<!-- Teleprompter Fullscreen Shooting Mode -->
+<div id="teleprompterOverlay">
+    <div class="d-flex flex-wrap justify-content-between align-items-center p-3 bg-dark border-bottom border-secondary gap-2">
+        <span class="fw-bold text-warning"><i class="bi bi-camera-reels"></i> Teleprompter Mode</span>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <button class="btn btn-sm btn-success" id="tpPlayBtn" onclick="toggleTeleprompterScroll()">
+                <i class="bi bi-play-fill"></i> Start Scroll
+            </button>
+            <button class="btn btn-sm btn-outline-light" onclick="changeTpSpeed(-1)">Speed -</button>
+            <span class="small text-info" id="tpSpeedLabel">1x</span>
+            <button class="btn btn-sm btn-outline-light" onclick="changeTpSpeed(1)">Speed +</button>
+            <button class="btn btn-sm btn-outline-light" onclick="changeTpFont(-4)">A-</button>
+            <button class="btn btn-sm btn-outline-light" onclick="changeTpFont(4)">A+</button>
+            <button class="btn btn-sm btn-danger" onclick="closeTeleprompter()">
+                <i class="bi bi-x-lg"></i> Close
+            </button>
+        </div>
+    </div>
+    <div id="teleprompterScrollArea"></div>
+</div>
+
+<!-- Saved History Drawer (Offcanvas) -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="historyDrawer">
+    <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title fw-bold"><i class="bi bi-clock-history text-primary"></i> <span data-i18n="history_title">સેવ કરેલી જૂની સ્ક્રિપ્ટ્સ</span></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        <div id="historyList"></div>
+        <button class="btn btn-sm btn-outline-danger w-100 mt-3" onclick="clearHistory()" id="clearHistBtn" style="display:none;">
+            <i class="bi bi-trash"></i> <span data-i18n="btn_clear_hist">બધી હિસ્ટ્રી સાફ કરો</span>
+        </button>
+    </div>
+</div>
+
 <!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
-    // 1. Multi-language Dictionary (ગુજરાતી, हिंदी, English)
+    // 1. Multi-language Dictionary + Quick Chips
     const translations = {
         gu: {
             hero_title: "🎬 AI કન્ટેન્ટ અને એડિટિંગ મેગા સ્ટુડિયો",
             hero_subtitle: "સ્ક્રિપ્ટ, એડિટિંગ ગાઈડ, Sounds, Memes, થમ્બનેલ, કૅપ્શન અને હેશટેગ્સ — બધું જ એક જ જગ્યાએ!",
+            btn_history: "History",
+            history_title: "સેવ કરેલી જૂની સ્ક્રિપ્ટ્સ (છેલ્લી ૫)",
+            btn_clear_hist: "બધી હિસ્ટ્રી સાફ કરો",
             label_topic: "વિડિયોનો ટોપિક અથવા આઈડિયા",
             placeholder_topic: "દા.ત., મમ્મી જ્યારે પરીક્ષાનું રિઝલ્ટ પૂછે ત્યારે... અથવા મોબાઈલની બેટરી 1% હોય ત્યારની હાલત",
+            quick_ideas: "ઝડપી આઈડિયા:",
+            chips: [
+                "મમ્મી જ્યારે પરીક્ષાનું રિઝલ્ટ પૂછે",
+                "મોબાઈલની બેટરી 1% હોય ત્યારની હાલત",
+                "મિત્ર પાસેથી ઉછીના પૈસા પાછા માંગવા",
+                "સવારે વહેલા ઉઠવાના ફાયદા (મોટિવેશન)"
+            ],
             label_platform: "પ્લેટફોર્મ",
             label_duration: "વિડિયોની લંબાઈ",
             label_script_lang: "સ્ક્રિપ્ટની ભાષા",
@@ -463,6 +568,9 @@
             opt_group: "3 કે તેથી વધુ પાત્રો",
             btn_generate: "સંપૂર્ણ કન્ટેન્ટ અને એડિટિંગ કિટ બનાવો",
             loading_text: "AI સ્ક્રિપ્ટ, એડિટિંગ ગાઈડ, Sounds અને Memes તૈયાર કરી રહ્યું છે...",
+            kit_ready: "તમારી કન્ટેન્ટ કિટ તૈયાર છે!",
+            btn_download_kit: "સંપૂર્ણ કિટ ડાઉનલોડ કરો (.TXT)",
+            btn_teleprompter: "શૂટિંગ મોડ",
             tab_script: "૧. સ્ક્રિપ્ટ",
             tab_editing: "૨. એડિટિંગ ગાઈડ",
             tab_media: "૩. Sounds & Memes ડાઉનલોડ",
@@ -488,8 +596,18 @@
         hi: {
             hero_title: "🎬 AI कंटेंट और एडिटिंग मेगा स्टूडियो",
             hero_subtitle: "स्क्रिप्ट, एडिटिंग गाइड, Sounds, Memes, थंबनेल, कैप्शन और हैशटैग — सब कुछ एक ही जगह!",
+            btn_history: "History",
+            history_title: "सेव की गई पुरानी स्क्रिप्ट (अंतिम ५)",
+            btn_clear_hist: "सारी हिस्ट्री साफ़ करें",
             label_topic: "वीडियो का टॉपिक या आइडिया",
             placeholder_topic: "जैसे: जब मम्मी एग्जाम का रिजल्ट पूछें... या मोबाइल की बैटरी 1% हो तब की हालत",
+            quick_ideas: "त्वरित आइडिया:",
+            chips: [
+                "जब मम्मी एग्जाम का रिजल्ट पूछें",
+                "मोबाइल की बैटरी 1% होने पर घबराहट",
+                "दोस्त से उधार पैसे वापस मांगना",
+                "सुबह जल्दी उठने के फायदे (मोटिवेशन)"
+            ],
             label_platform: "प्लेटफॉर्म",
             label_duration: "वीडियो की लंबाई",
             label_script_lang: "स्क्रिप्ट की भाषा",
@@ -504,6 +622,9 @@
             opt_group: "3 या अधिक किरदार",
             btn_generate: "पूरी कंटेंट और एडिटिंग किट बनाएं",
             loading_text: "AI स्क्रिप्ट, एडिटिंग गाइड, Sounds और Memes तैयार कर रहा है...",
+            kit_ready: "आपकी कंटेंट किट तैयार है!",
+            btn_download_kit: "पूरी किट डाउनलोड करें (.TXT)",
+            btn_teleprompter: "शूटिंग मोड",
             tab_script: "१. स्क्रिप्ट",
             tab_editing: "२. एडिटिंग गाइड",
             tab_media: "३. Sounds & Memes डाउनलोड",
@@ -529,8 +650,18 @@
         en: {
             hero_title: "🎬 AI Content & Editing Mega Studio",
             hero_subtitle: "Script, Editing Guide, Sounds, Memes, Thumbnail, Captions & Hashtags — All in One Place!",
+            btn_history: "History",
+            history_title: "Saved Script History (Last 5)",
+            btn_clear_hist: "Clear All History",
             label_topic: "Video Topic or Idea",
             placeholder_topic: "e.g., When mom asks about exam results... or Phone battery at 1% panic",
+            quick_ideas: "Quick Ideas:",
+            chips: [
+                "When mom asks about exam results",
+                "Phone battery at 1% panic",
+                "Asking a friend to return borrowed money",
+                "Benefits of waking up early (Motivation)"
+            ],
             label_platform: "Platform",
             label_duration: "Video Duration",
             label_script_lang: "Script Language",
@@ -545,6 +676,9 @@
             opt_group: "3 or More Characters",
             btn_generate: "Generate Complete Content & Editing Kit",
             loading_text: "AI is generating script, editing guide, sounds & memes...",
+            kit_ready: "Your Content Kit is Ready!",
+            btn_download_kit: "Download Full Kit (.TXT)",
+            btn_teleprompter: "Shooting Mode",
             tab_script: "1. Script",
             tab_editing: "2. Editing Guide",
             tab_media: "3. Sounds & Memes",
@@ -589,9 +723,24 @@
         if (topicBox && dict.placeholder_topic) {
             topicBox.placeholder = dict.placeholder_topic;
         }
+
+        // Render Quick Topic Chips
+        const chipsList = document.getElementById('chipsList');
+        if (chipsList && dict.chips) {
+            chipsList.innerHTML = '';
+            dict.chips.forEach(idea => {
+                const span = document.createElement('span');
+                span.className = 'topic-chip';
+                span.innerText = '+ ' + idea;
+                span.onclick = () => {
+                    topicBox.value = idea;
+                    topicBox.focus();
+                };
+                chipsList.appendChild(span);
+            });
+        }
     }
 
-    // Apply saved UI language on page load
     changeUILanguage(currentLang);
 
     // 2. Dark / Light Mode
@@ -618,20 +767,18 @@
         btn.disabled = true;
     }
 
-    // 4. Copy Function
+    // 4. Copy & Share Functions
     function copyText(elementId) {
         const text = document.getElementById(elementId).innerText;
         navigator.clipboard.writeText(text);
         alert(translations[currentLang].copied_alert);
     }
 
-    // 5. WhatsApp Share
     function shareWhatsApp() {
         const text = document.getElementById('fullScriptBox').innerText;
         window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(text), '_blank');
     }
 
-    // 6. Read Aloud (Supports Gujarati, Hindi & English)
     function readAloud() {
         const text = document.getElementById('fullScriptBox').innerText;
         window.speechSynthesis.cancel();
@@ -640,6 +787,148 @@
         else if (currentLang === 'en') utterance.lang = 'en-US';
         else utterance.lang = 'gu-IN';
         window.speechSynthesis.speak(utterance);
+    }
+
+    // 5. Teleprompter Shooting Mode Logic
+    let tpInterval = null;
+    let tpSpeed = 1;
+    let tpFontSize = 32;
+
+    function openTeleprompter() {
+        const scriptText = document.getElementById('fullScriptBox').innerText;
+        const area = document.getElementById('teleprompterScrollArea');
+        area.innerText = scriptText;
+        area.scrollTop = 0;
+        document.getElementById('teleprompterOverlay').style.display = 'flex';
+    }
+
+    function closeTeleprompter() {
+        clearInterval(tpInterval);
+        tpInterval = null;
+        document.getElementById('tpPlayBtn').innerHTML = '<i class="bi bi-play-fill"></i> Start Scroll';
+        document.getElementById('teleprompterOverlay').style.display = 'none';
+    }
+
+    function toggleTeleprompterScroll() {
+        const btn = document.getElementById('tpPlayBtn');
+        const area = document.getElementById('teleprompterScrollArea');
+        if (tpInterval) {
+            clearInterval(tpInterval);
+            tpInterval = null;
+            btn.innerHTML = '<i class="bi bi-play-fill"></i> Start Scroll';
+            btn.className = 'btn btn-sm btn-success';
+        } else {
+            btn.innerHTML = '<i class="bi bi-pause-fill"></i> Pause';
+            btn.className = 'btn btn-sm btn-warning';
+            tpInterval = setInterval(() => {
+                area.scrollTop += tpSpeed;
+            }, 30);
+        }
+    }
+
+    function changeTpSpeed(delta) {
+        tpSpeed = Math.min(5, Math.max(1, tpSpeed + delta));
+        document.getElementById('tpSpeedLabel').innerText = tpSpeed + 'x';
+    }
+
+    function changeTpFont(delta) {
+        tpFontSize = Math.min(60, Math.max(20, tpFontSize + delta));
+        document.getElementById('teleprompterScrollArea').style.fontSize = tpFontSize + 'px';
+    }
+
+    // 6. Save History & Download Full Kit (.TXT)
+    const generatedKit = {{ data_json | tojson | safe if data_json else 'null' }};
+    const submittedTopic = {{ form_data.get('topic', '') | tojson | safe }};
+
+    function updateHistoryBadge() {
+        const hist = JSON.parse(localStorage.getItem('creatorHistory') || '[]');
+        document.getElementById('historyCount').innerText = hist.length;
+    }
+
+    if (generatedKit && submittedTopic) {
+        let hist = JSON.parse(localStorage.getItem('creatorHistory') || '[]');
+        // Avoid duplicate save on page reload
+        if (!hist.length || hist[0].hook !== generatedKit.hook) {
+            hist.unshift({
+                topic: submittedTopic,
+                date: new Date().toLocaleDateString(),
+                hook: generatedKit.hook,
+                script_body: generatedKit.script_body,
+                hashtags: generatedKit.hashtags.join(' ')
+            });
+            hist = hist.slice(0, 5); // Keep last 5
+            localStorage.setItem('creatorHistory', JSON.stringify(hist));
+        }
+    }
+    updateHistoryBadge();
+
+    function renderHistory() {
+        const hist = JSON.parse(localStorage.getItem('creatorHistory') || '[]');
+        const container = document.getElementById('historyList');
+        const clearBtn = document.getElementById('clearHistBtn');
+
+        if (!hist.length) {
+            container.innerHTML = '<p class="text-muted text-center my-4">No saved scripts yet.</p>';
+            clearBtn.style.display = 'none';
+            return;
+        }
+
+        clearBtn.style.display = 'block';
+        container.innerHTML = hist.map((item, idx) => `
+            <div class="card mb-3 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <h6 class="fw-bold text-primary mb-1">${item.topic}</h6>
+                        <small class="text-muted">${item.date}</small>
+                    </div>
+                    <p class="small text-muted mb-2" style="max-height: 75px; overflow: hidden;">${item.script_body}</p>
+                    <button class="btn btn-sm btn-outline-primary" onclick="copySavedItem(${idx})">
+                        <i class="bi bi-clipboard"></i> Copy Script
+                    </button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function copySavedItem(idx) {
+        const hist = JSON.parse(localStorage.getItem('creatorHistory') || '[]');
+        if (hist[idx]) {
+            const full = `🎯 Hook: ${hist[idx].hook}\n\n${hist[idx].script_body}\n\n${hist[idx].hashtags}`;
+            navigator.clipboard.writeText(full);
+            alert(translations[currentLang].copied_alert);
+        }
+    }
+
+    function clearHistory() {
+        localStorage.removeItem('creatorHistory');
+        updateHistoryBadge();
+        renderHistory();
+    }
+
+    function downloadFullKit() {
+        if (!generatedKit) return;
+        let content = `========================================\n`;
+        content += `🎬 AI MEGA CREATOR STUDIO - CONTENT KIT\n`;
+        content += `Topic: ${submittedTopic}\n`;
+        content += `========================================\n\n`;
+        content += `🎯 HOOK:\n${generatedKit.hook}\n\n`;
+        content += `📜 SCRIPT:\n${generatedKit.script_body}\n\n`;
+        content += `----------------------------------------\n`;
+        content += `✂️ EDITING GUIDE:\n`;
+        generatedKit.editing_guide.forEach(s => {
+            content += `[${s.timestamp}] ${s.visual_cut} | Text: ${s.on_screen_text} | SFX: ${s.sfx_or_meme}\n`;
+        });
+        content += `\n----------------------------------------\n`;
+        content += `🖼️ THUMBNAIL:\nText: ${generatedKit.thumbnail_text}\nConcept: ${generatedKit.thumbnail_concept}\nAI Prompt: ${generatedKit.ai_image_prompt}\n\n`;
+        content += `----------------------------------------\n`;
+        content += `✍️ CAPTIONS:\n${generatedKit.captions.join('\n\n')}\n\n`;
+        content += `#️⃣ HASHTAGS:\n${generatedKit.hashtags.join(' ')}\n`;
+
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'Creator_Studio_Kit.txt';
+        link.click();
     }
 </script>
 
