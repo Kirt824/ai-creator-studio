@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field
 
 app = Flask(__name__)
 
-# Render પર Environment Variable માંથી કી લેશે, અને લોકલ PC પર તમારી આપેલી કી વાપરશે
+# Render પર Environment Variable માંથી કી લેશે
 API_KEY = os.environ.get("GEMINI_API_KEY", "")
 client = genai.Client(api_key=API_KEY)
 
@@ -20,7 +20,7 @@ class EditingStep(BaseModel):
 # સાઉન્ડ અને મીમ ડાઉનલોડ આઈટમનું સ્ટ્રક્ચર
 class MediaAsset(BaseModel):
     name: str = Field(description="સાઉન્ડ અથવા મીમનું નામ, દા.ત. Vine Boom Sound Effect અથવા Hera Pheri Meme")
-    usage_tip: str = Field(description="વિડિયોમાં ક્યારે અને કેમ વાપરવું તેની ટિપ (ગુજરાતીમાં)")
+    usage_tip: str = Field(description="વિડિયોમાં ક્યારે અને કેમ વાપરવું તેની ટિપ (પસંદ કરેલી ભાષામાં)")
     search_keyword: str = Field(description="ડાઉનલોડ કરવા માટેનું ચોક્કસ અંગ્રેજી સર્ચ નામ")
 
 # સંપૂર્ણ કન્ટેન્ટ કિટનું સ્ટ્રક્ચર
@@ -39,6 +39,7 @@ class MegaCreatorKit(BaseModel):
 @app.route("/", methods=["GET", "POST"])
 def index():
     result_data = None
+    result_dict = None
     error_message = None
     form_data = {}
 
@@ -82,12 +83,19 @@ def index():
                     ),
                 )
                 result_data = MegaCreatorKit.model_validate_json(response.text)
+                result_dict = result_data.model_dump()
             except Exception as e:
                 error_message = f"કંઈક ભૂલ આવી છે: {str(e)}"
         else:
             error_message = "કૃપા કરીને વિડિયોનો ટોપિક લખો."
 
-    return render_template("index.html", data=result_data, error=error_message, form_data=form_data)
+    return render_template(
+        "index.html",
+        data=result_data,
+        data_json=result_dict,
+        error=error_message,
+        form_data=form_data
+    )
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
