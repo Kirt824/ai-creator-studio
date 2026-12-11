@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="gu" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Mega Creator Studio - Script, Editing, Sounds & Memes</title>
+    <!-- Bootstrap 5 & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            --bg-light: #f1f5f9;
+            --bg-dark: #0f172a;
+        }
+        body {
+            font-family: 'Noto Sans Gujarati', sans-serif;
+            background-color: var(--bg-light);
+            transition: background-color 0.3s ease;
+        }
+        [data-bs-theme="dark"] body {
+            background-color: var(--bg-dark);
+        }
+        .hero-header {
+            background: var(--primary-gradient);
+            color: white;
+            border-radius: 0 0 28px 28px;
+            padding: 2.5rem 1rem 4.5rem 1rem;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
+        }
+        .main-card {
+            margin-top: -3.5rem;
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+        }
+        .btn-generate {
+            background: var(--primary-gradient);
+            border: none;
+            color: white;
+            font-weight: 700;
+            border-radius: 12px;
+            padding: 14px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-generate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(124, 58, 237, 0.35);
+            color: white;
+        }
+        .nav-pills .nav-link {
+            border-radius: 10px;
+            font-weight: 600;
+            color: inherit;
+            border: 1px solid rgba(124, 58, 237, 0.25);
+            margin-right: 6px;
+            margin-bottom: 6px;
+            font-size: 0.92rem;
+        }
+        .nav-pills .nav-link.active {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: transparent;
+        }
+        .content-box {
+            background-color: rgba(37, 99, 235, 0.04);
+            border-left: 5px solid #6366f1;
+            border-radius: 12px;
+            white-space: pre-wrap;
+            line-height: 1.8;
+        }
+        .prompt-code-box {
+            background-color: #1e293b;
+            color: #38bdf8;
+            font-family: monospace;
+            border-radius: 10px;
+            padding: 15px;
+        }
+        .hashtag-badge {
+            font-size: 0.92rem;
+            padding: 7px 13px;
+            border-radius: 20px;
+            background-color: rgba(99, 102, 241, 0.12);
+            color: #4f46e5;
+            display: inline-block;
+            margin: 4px;
+            font-weight: 600;
+        }
+        [data-bs-theme="dark"] .hashtag-badge {
+            color: #a5b4fc;
+            background-color: rgba(99, 102, 241, 0.25);
+        }
+        .asset-card {
+            border-left: 4px solid #10b981;
+            transition: transform 0.2s;
+        }
+        .asset-card:hover {
+            transform: translateY(-2px);
+        }
+        .meme-card {
+            border-left: 4px solid #f59e0b;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Hero Header -->
+<div class="hero-header">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="badge bg-white text-primary px-3 py-2 rounded-pill fw-bold">
+                <i class="bi bi-stars"></i> All-in-One Creator Studio
+            </span>
+            <button class="btn btn-outline-light btn-sm rounded-pill px-3" onclick="toggleTheme()" id="themeBtn">
+                <i class="bi bi-moon-stars-fill"></i> Dark Mode
+            </button>
+        </div>
+        <div class="text-center">
+            <h1 class="fw-bold mb-2">🎬 AI કન્ટેન્ટ અને એડિટિંગ મેગા સ્ટુડિયો</h1>
+            <p class="opacity-75 mb-0">સ્ક્રિપ્ટ, એડિટિંગ ગાઈડ, Sounds, Memes, થમ્બનેલ, કૅપ્શન અને હેશટેગ્સ — બધું જ એક જ જગ્યાએ!</p>
+        </div>
+    </div>
+</div>
+
+<!-- Main Container -->
+<div class="container pb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card main-card p-4 p-md-5">
+
+                {% if error %}
+                <div class="alert alert-danger d-flex align-items-center" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    <div>{{ error }}</div>
+                </div>
+                {% endif %}
+
+                <!-- Input Form -->
+                <form method="POST" onsubmit="showLoader()">
+                    <div class="mb-4">
+                        <label class="form-label fw-bold"><i class="bi bi-lightbulb text-warning"></i> વિડિયોનો ટોપિક અથવા આઈડિયા</label>
+                        <textarea name="topic" rows="2" class="form-control form-control-lg" 
+                                  placeholder="દા.ત., મમ્મી જ્યારે પરીક્ષાનું રિઝલ્ટ પૂછે ત્યારે... અથવા મોબાઈલની બેટરી 1% હોય ત્યારની હાલત" required>{{ form_data.get('topic', '') }}</textarea>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold"><i class="bi bi-phone"></i> પ્લેટફોર્મ</label>
+                            <select name="platform" class="form-select">
+                                <option value="Instagram Reels">Instagram Reels (9:16)</option>
+                                <option value="YouTube Shorts">YouTube Shorts (9:16)</option>
+                                <option value="YouTube Long Video">YouTube વિડિયો (16:9)</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold"><i class="bi bi-stopwatch"></i> વિડિયોની લંબાઈ</label>
+                            <select name="duration" class="form-select">
+                                <option value="15 થી 20 સેકન્ડ">15 - 20 સેકન્ડ</option>
+                                <option value="30 થી 45 સેકન્ડ" selected>30 - 45 સેકન્ડ</option>
+                                <option value="60 થી 90 સેકન્ડ">60 - 90 સેકન્ડ</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold"><i class="bi bi-translate"></i> ભાષા</label>
+                            <select name="language" class="form-select">
+                                <option value="ગુજરાતી (Gujarati)" selected>ગુજરાતી (Gujarati)</option>
+                                <option value="કાઠિયાવાડી / દેશી ગુજરાતી">કાઠિયાવાડી / દેશી ગુજરાતી</option>
+                                <option value="હિન્દી (Hindi)">હિન્દી (Hindi)</option>
+                                <option value="અંગ્રેજી (English)">અંગ્રેજી (English)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold"><i class="bi bi-emoji-laughing"></i> વિડિયોનો અંદાજ (Tone)</label>
+                            <select name="tone" class="form-select">
+                                <option value="કોમેડી અને મનોરંજક" selected>કોમેડી અને મનોરંજક</option>
+                                <option value="મોટિવેશનલ અને જોશીલો">મોટિવેશનલ અને જોશીલો</option>
+                                <option value="માહિતીપ્રદ અને સરળ">માહિતીપ્રદ અને સરળ</option>
+                                <option value="ઈમોશનલ અને ફેમિલી ડ્રામા">ઈમોશનલ અને ફેમિલી ડ્રામા</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold"><i class="bi bi-people"></i> પાત્રોની સંખ્યા</label>
+                            <select name="characters" class="form-select">
+                                <option value="ફક્ત 1 વ્યક્તિ (Solo)">ફક્ત 1 વ્યક્તિ (Solo)</option>
+                                <option value="2 પાત્રો (દા.ત. મમ્મી અને દીકરો)" selected>2 પાત્રો (દા.ત. મમ્મી-દીકરો)</option>
+                                <option value="3 કે તેથી વધુ પાત્રો">3 કે તેથી વધુ પાત્રો</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" id="submitBtn" class="btn btn-generate btn-lg">
+                            <i class="bi bi-magic"></i> સંપૂર્ણ કન્ટેન્ટ અને એડિટિંગ કિટ બનાવો
+                        </button>
+                    </div>
+                </form>
+
+                <!-- AI Results Section -->
+                {% if data %}
+                <hr class="my-4">
+                
+                <!-- 5 Navigation Tabs -->
+                <ul class="nav nav-pills mb-4" id="creatorTabs" role="tablist">
+                    <li class="nav-item">
+                        <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-script" type="button">
+                            <i class="bi bi-file-earmark-text"></i> ૧. સ્ક્રિપ્ટ
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-editing" type="button">
+                            <i class="bi bi-scissors"></i> ૨. એડિટિંગ ગાઈડ
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-media" type="button">
+                            <i class="bi bi-music-note-beamed"></i> ૩. Sounds & Memes ડાઉનલોડ
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-thumbnail" type="button">
+                            <i class="bi bi-image"></i> ૪. થમ્બનેલ
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-caption" type="button">
+                            <i class="bi bi-hash"></i> ૫. કૅપ્શન & હેશટેગ્સ
+                        </button>
+                    </li>
+                </ul>
+
+                <!-- Tab Contents -->
+                <div class="tab-content" id="creatorTabsContent">
+                    
+                    <!-- TAB 1: SCRIPT -->
+                    <div class="tab-pane fade show active" id="tab-script">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                            <span class="badge bg-warning text-dark fs-6">🎯 વાયરલ Hook: {{ data.hook }}</span>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-sm btn-outline-primary" onclick="copyText('fullScriptBox')">
+                                    <i class="bi bi-clipboard"></i> કોપી
+                                </button>
+                                <button class="btn btn-sm btn-outline-success" onclick="shareWhatsApp()">
+                                    <i class="bi bi-whatsapp"></i> WhatsApp
+                                </button>
+                                <button class="btn btn-sm btn-outline-info" onclick="readAloud()">
+                                    <i class="bi bi-volume-up"></i> સાંભળો
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-4 content-box" id="fullScriptBox">🎯 Hook: {{ data.hook }}
+
+{{ data.script_body }}</div>
+                    </div>
+
+                    <!-- TAB 2: AI VIDEO EDITING GUIDE -->
+                    <div class="tab-pane fade" id="tab-editing">
+                        <h5 class="fw-bold text-primary mb-3"><i class="bi bi-film"></i> સ્ટેપ-બાય-સ્ટેપ વિડિયો એડિટિંગ બ્લુપ્રિન્ટ (CapCut / VN / Premiere માટે):</h5>
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover align-middle">
+                                <thead class="table-primary">
+                                    <tr>
+                                        <th>⏱️ સમય</th>
+                                        <th>🎥 કેમેરા Cut / Zoom ઇફેક્ટ</th>
+                                        <th>📝 સ્ક્રીન પર લખવાનું ટેક્સ્ટ</th>
+                                        <th>🔊 Sound / Meme ઇફેક્ટ</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for step in data.editing_guide %}
+                                    <tr>
+                                        <td class="fw-bold text-nowrap">{{ step.timestamp }}</td>
+                                        <td>{{ step.visual_cut }}</td>
+                                        <td><span class="badge bg-secondary">{{ step.on_screen_text }}</span></td>
+                                        <td class="text-success fw-semibold">{{ step.sfx_or_meme }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: SOUNDS & MEMES DOWNLOAD HUB -->
+                    <div class="tab-pane fade" id="tab-media">
+                        <div class="row g-4">
+                            <!-- Sound Effects Column -->
+                            <div class="col-md-6">
+                                <h5 class="fw-bold text-success mb-3"><i class="bi bi-volume-up-fill"></i> જરૂરી Sound Effects (ફ્રી ડાઉનલોડ):</h5>
+                                {% for sfx in data.recommended_sounds %}
+                                <div class="card asset-card mb-3 shadow-sm">
+                                    <div class="card-body">
+                                        <h6 class="fw-bold mb-1">{{ sfx.name }}</h6>
+                                        <p class="small text-muted mb-2">{{ sfx.usage_tip }}</p>
+                                        <div class="d-flex flex-wrap gap-2">
+                                            <a href="https://pixabay.com/sound-effects/search/{{ sfx.search_keyword | urlencode }}/" 
+                                               target="_blank" class="btn btn-sm btn-success">
+                                                <i class="bi bi-download"></i> Pixabay (Free MP3)
+                                            </a>
+                                            <a href="https://www.myinstants.com/en/search/?name={{ sfx.search_keyword | urlencode }}" 
+                                               target="_blank" class="btn btn-sm btn-outline-success">
+                                                <i class="bi bi-soundwave"></i> MyInstants SFX
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+
+                            <!-- Video Memes Column -->
+                            <div class="col-md-6">
+                                <h5 class="fw-bold text-warning mb-3"><i class="bi bi-emoji-wink-fill"></i> ટ્રેન્ડિંગ Video Memes (ડાઉનલોડ):</h5>
+                                {% for meme in data.recommended_memes %}
+                                <div class="card asset-card meme-card mb-3 shadow-sm">
+                                    <div class="card-body">
+                                        <h6 class="fw-bold mb-1">{{ meme.name }}</h6>
+                                        <p class="small text-muted mb-2">{{ meme.usage_tip }}</p>
+                                        <div class="d-flex flex-wrap gap-2">
+                                            <a href="https://memes.co.in/?s={{ meme.search_keyword | urlencode }}" 
+                                               target="_blank" class="btn btn-sm btn-warning text-dark fw-semibold">
+                                                <i class="bi bi-download"></i> Indian Meme ડાઉનલોડ
+                                            </a>
+                                            <a href="https://www.youtube.com/results?search_query={{ meme.search_keyword | urlencode }}+green+screen+meme+download" 
+                                               target="_blank" class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-youtube"></i> Green Screen ક્લિપ
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: THUMBNAIL -->
+                    <div class="tab-pane fade" id="tab-thumbnail">
+                        <div class="card border-0 bg-body-tertiary p-4 rounded-4">
+                            <h5 class="fw-bold text-primary mb-2"><i class="bi bi-badge-hd"></i> થમ્બનેલ પર લખવાનું ટેક્સ્ટ:</h5>
+                            <div class="alert alert-warning fw-bold fs-5 text-center">
+                                "{{ data.thumbnail_text }}"
+                            </div>
+
+                            <h5 class="fw-bold text-primary mt-3 mb-2"><i class="bi bi-eye"></i> થમ્બનેલ ડિઝાઇન આઈડિયા:</h5>
+                            <p class="mb-4">{{ data.thumbnail_concept }}</p>
+
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h6 class="fw-bold text-success mb-0"><i class="bi bi-robot"></i> AI Image Generator Prompt:</h6>
+                                <button class="btn btn-sm btn-success" onclick="copyText('aiPromptBox')">
+                                    <i class="bi bi-clipboard"></i> Prompt કોપી કરો
+                                </button>
+                            </div>
+                            <div class="prompt-code-box" id="aiPromptBox">{{ data.ai_image_prompt }}</div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 5: CAPTIONS & HASHTAGS -->
+                    <div class="tab-pane fade" id="tab-caption">
+                        <h5 class="fw-bold mb-3">✍️ આકર્ષક કૅપ્શન (Captions):</h5>
+                        {% for cap in data.captions %}
+                        <div class="card mb-3 border shadow-sm">
+                            <div class="card-body d-flex justify-content-between align-items-start gap-3">
+                                <p class="mb-0" id="cap_{{ loop.index }}" style="white-space: pre-wrap;">{{ cap }}</p>
+                                <button class="btn btn-sm btn-outline-primary flex-shrink-0" onclick="copyText('cap_{{ loop.index }}')">
+                                    <i class="bi bi-clipboard"></i> કોપી
+                                </button>
+                            </div>
+                        </div>
+                        {% endfor %}
+
+                        <hr class="my-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="fw-bold mb-0">#️⃣ ટ્રેન્ડિંગ હેશટેગ્સ:</h5>
+                            <button class="btn btn-primary btn-sm" onclick="copyText('allHashtagsBox')">
+                                <i class="bi bi-clipboard-check"></i> બધા હેશટેગ્સ કોપી કરો
+                            </button>
+                        </div>
+                        <div class="p-3 border rounded-4 mb-3">
+                            {% for tag in data.hashtags %}
+                                <span class="hashtag-badge">{{ tag }}</span>
+                            {% endfor %}
+                        </div>
+                        <div id="allHashtagsBox" class="p-3 bg-body-tertiary rounded-3 text-muted small">{{ data.hashtags | join(' ') }}</div>
+                    </div>
+
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    function toggleTheme() {
+        const html = document.documentElement;
+        const btn = document.getElementById('themeBtn');
+        if (html.getAttribute('data-bs-theme') === 'light') {
+            html.setAttribute('data-bs-theme', 'dark');
+            btn.innerHTML = '<i class="bi bi-sun-fill"></i> Light Mode';
+            localStorage.setItem('theme', 'dark');
+        } else {
+            html.setAttribute('data-bs-theme', 'light');
+            btn.innerHTML = '<i class="bi bi-moon-stars-fill"></i> Dark Mode';
+            localStorage.setItem('theme', 'light');
+        }
+    }
+    if (localStorage.getItem('theme') === 'dark') toggleTheme();
+
+    function showLoader() {
+        const btn = document.getElementById('submitBtn');
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> AI સ્ક્રિપ્ટ, એડિટિંગ ગાઈડ, Sounds અને Memes તૈયાર કરી રહ્યું છે...';
+        btn.disabled = true;
+    }
+
+    function copyText(elementId) {
+        const text = document.getElementById(elementId).innerText;
+        navigator.clipboard.writeText(text);
+        alert("કોપી થઈ ગયું છે!");
+    }
+
+    function shareWhatsApp() {
+        const text = document.getElementById('fullScriptBox').innerText;
+        window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(text), '_blank');
+    }
+
+    function readAloud() {
+        const text = document.getElementById('fullScriptBox').innerText;
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'gu-IN';
+        window.speechSynthesis.speak(utterance);
+    }
+</script>
+
+</body>
+</html>
