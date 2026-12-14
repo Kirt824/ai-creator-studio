@@ -169,6 +169,65 @@
             white-space: pre-wrap;
             text-align: center;
         }
+        /* =========================================
+           MOBILE & TABLET RESPONSIVE DESIGN CSS
+           ========================================= */
+        @media (max-width: 768px) {
+            .hero-header {
+                padding: 1.4rem 0.8rem 3.5rem 0.8rem;
+                border-radius: 0 0 20px 20px;
+            }
+            .hero-header h1 {
+                font-size: 1.45rem;
+                line-height: 1.35;
+            }
+            .hero-header p {
+                font-size: 0.88rem;
+            }
+            .main-card {
+                margin-top: -2.6rem;
+                padding: 1.2rem !important;
+                border-radius: 16px;
+            }
+            .form-control-lg {
+                font-size: 1rem;
+            }
+            .btn-generate {
+                font-size: 1rem;
+                padding: 12px;
+            }
+            /* મોબાઈલમાં 5 Tabs સરળતાથી સ્વાઈપ થાય તે માટે */
+            .nav-pills {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 6px;
+            }
+            .nav-pills .nav-item {
+                flex: 0 0 auto;
+            }
+            .nav-pills .nav-link {
+                font-size: 0.85rem;
+                padding: 7px 12px;
+                white-space: nowrap;
+            }
+            /* સ્ક્રિપ્ટ બોક્સ અને હેશટેગ્સ મોબાઈલ સાઈઝ */
+            .content-box {
+                padding: 1rem !important;
+                font-size: 0.95rem;
+                line-height: 1.65;
+            }
+            .hashtag-badge {
+                font-size: 0.82rem;
+                padding: 5px 10px;
+                margin: 3px;
+            }
+            /* મોબાઈલમાં Teleprompter ફોન્ટ સાઈઝ */
+            #teleprompterScrollArea {
+                font-size: 1.45rem;
+                padding: 10vh 5vw 35vh 5vw;
+            }
+        }
     </style>
 </head>
 <body>
