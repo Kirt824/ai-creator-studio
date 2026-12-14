@@ -8,14 +8,15 @@
     <meta name="google-site-verification" content="956AYUGURdkyBMLgMYkVAKoyDZMKtwwdEVybltZVa6g" />
 
     <!-- SEO Meta Tags -->
-    <title>AI Mega Creator Studio - Script, Editing, Sounds & Memes</title>
-    <meta name="description" content="Generate free AI scripts, video editing guides, thumbnail ideas, captions, hashtags, sound effects and memes in Gujarati, Hindi, and English.">
-    <meta name="keywords" content="AI Reels Script Generator, Gujarati Reels Script, Hindi Shorts Script, YouTube Shorts Script AI, Free Sound Effects, Meme Download">
+    <title>AI Mega Creator Studio - Free Reels & Shorts Script, Editing, Sounds & Memes</title>
+    <meta name="description" content="ગુજરાતી, હિન્દી અને અંગ્રેજીમાં Instagram Reels અને YouTube Shorts માટે ફ્રી AI સ્ક્રિપ્ટ, 3 વાયરલ Hooks, એડિટિંગ ગાઈડ, Sounds, Memes, થમ્બનેલ અને અપલોડ ચેકલિસ્ટ મેળવો.">
+    <meta name="keywords" content="AI Reels Script Generator, Gujarati Reels Script, Hindi Shorts Script, YouTube Shorts Script AI, Free Sound Effects, Meme Download, Viral Hooks">
+    <meta name="author" content="AI Mega Creator Studio">
     <meta name="robots" content="index, follow">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="🎬 AI Mega Creator Studio (Free)">
-    <meta property="og:description" content="Generate Reels/Shorts script, editing guide, sounds, memes, thumbnail & hashtags in one click!">
+    <meta property="og:title" content="🎬 AI Mega Creator Studio (100% Free)">
+    <meta property="og:description" content="Generate 3 Viral Hooks, Reels/Shorts script, editing guide, sounds, memes & upload checklist in one click!">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ai-creator-studio-rzz7.onrender.com">
 
@@ -95,12 +96,21 @@
             border: 1px solid rgba(124, 58, 237, 0.25);
             margin-right: 6px;
             margin-bottom: 6px;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
         }
         .nav-pills .nav-link.active {
             background: var(--primary-gradient);
             color: white;
             border-color: transparent;
+        }
+        .hook-card {
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+        }
+        .hook-card:hover, .hook-card.selected-hook {
+            border-color: #6366f1;
+            background-color: rgba(99, 102, 241, 0.08);
         }
         .content-box {
             background-color: rgba(37, 99, 235, 0.04);
@@ -196,7 +206,6 @@
                 font-size: 1rem;
                 padding: 12px;
             }
-            /* મોબાઈલમાં 5 Tabs સરળતાથી સ્વાઈપ થાય તે માટે */
             .nav-pills {
                 flex-wrap: nowrap;
                 overflow-x: auto;
@@ -207,11 +216,10 @@
                 flex: 0 0 auto;
             }
             .nav-pills .nav-link {
-                font-size: 0.85rem;
+                font-size: 0.84rem;
                 padding: 7px 12px;
                 white-space: nowrap;
             }
-            /* સ્ક્રિપ્ટ બોક્સ અને હેશટેગ્સ મોબાઈલ સાઈઝ */
             .content-box {
                 padding: 1rem !important;
                 font-size: 0.95rem;
@@ -222,7 +230,6 @@
                 padding: 5px 10px;
                 margin: 3px;
             }
-            /* મોબાઈલમાં Teleprompter ફોન્ટ સાઈઝ */
             #teleprompterScrollArea {
                 font-size: 1.45rem;
                 padding: 10vh 5vw 35vh 5vw;
@@ -241,21 +248,16 @@
             </span>
             
             <div class="d-flex flex-wrap align-items-center gap-2">
-                <!-- Saved History Button -->
                 <button class="btn btn-light btn-sm rounded-pill px-3 fw-semibold text-primary" data-bs-toggle="offcanvas" data-bs-target="#historyDrawer" onclick="renderHistory()">
                     <i class="bi bi-clock-history"></i> <span data-i18n="btn_history">History</span> (<span id="historyCount">0</span>)
                 </button>
 
-                <!-- Website UI Language Selector -->
-                <div class="d-flex align-items-center">
-                    <select id="uiLangSelect" class="form-select form-select-sm rounded-pill lang-select" onchange="changeUILanguage(this.value)">
-                        <option value="gu">🌐 ગુજરાતી</option>
-                        <option value="hi">🌐 हिंदी</option>
-                        <option value="en">🌐 English</option>
-                    </select>
-                </div>
+                <select id="uiLangSelect" class="form-select form-select-sm rounded-pill lang-select" style="width: auto;" onchange="changeUILanguage(this.value)">
+                    <option value="gu">🌐 ગુજરાતી</option>
+                    <option value="hi">🌐 हिंदी</option>
+                    <option value="en">🌐 English</option>
+                </select>
 
-                <!-- Theme Toggle -->
                 <button class="btn btn-outline-light btn-sm rounded-pill px-3" onclick="toggleTheme()" id="themeBtn">
                     <i class="bi bi-moon-stars-fill"></i> Dark Mode
                 </button>
@@ -263,13 +265,13 @@
         </div>
         <div class="text-center">
             <h1 class="fw-bold mb-2" data-i18n="hero_title">🎬 AI કન્ટેન્ટ અને એડિટિંગ મેગા સ્ટુડિયો</h1>
-            <p class="opacity-75 mb-0" data-i18n="hero_subtitle">સ્ક્રિપ્ટ, એડિટિંગ ગાઈડ, Sounds, Memes, થમ્બનેલ, કૅપ્શન અને હેશટેગ્સ — બધું જ એક જ જગ્યાએ!</p>
+            <p class="opacity-75 mb-0" data-i18n="hero_subtitle">૩ વાયરલ Hooks, સ્ક્રિપ્ટ, એડિટિંગ ગાઈડ, Sounds, Memes, થમ્બનેલ અને અપલોડ ચેકલિસ્ટ — બધું જ એક જ જગ્યાએ!</p>
         </div>
     </div>
 </div>
 
 <!-- Main Container -->
-<div class="container pb-5">
+<div class="container pb-4">
     <div class="row justify-content-center">
         <div class="col-lg-10">
             <div class="card main-card p-4 p-md-5">
@@ -282,7 +284,9 @@
                 {% endif %}
 
                 <!-- Input Form -->
-                <form method="POST" onsubmit="showLoader()">
+                <form method="POST" id="creatorForm" onsubmit="showLoader()">
+                    <input type="hidden" name="remix_instruction" id="remixInput" value="">
+
                     <div class="mb-4">
                         <label class="form-label fw-bold">
                             <i class="bi bi-lightbulb text-warning"></i> <span data-i18n="label_topic">વિડિયોનો ટોપિક અથવા આઈડિયા</span>
@@ -291,7 +295,7 @@
                                   placeholder="દા.ત., મમ્મી જ્યારે પરીક્ષાનું રિઝલ્ટ પૂછે ત્યારે... અથવા મોબાઈલની બેટરી 1% હોય ત્યારની હાલત" required>{{ form_data.get('topic', '') }}</textarea>
                         
                         <!-- Quick Topic Chips -->
-                        <div class="mt-2 d-flex flex-wrap align-items-center gap-2" id="quickChipsContainer">
+                        <div class="mt-2 d-flex flex-wrap align-items-center gap-2">
                             <small class="text-muted fw-semibold"><i class="bi bi-lightning-charge-fill text-warning"></i> <span data-i18n="quick_ideas">ઝડપી આઈડિયા:</span></small>
                             <div id="chipsList" class="d-flex flex-wrap gap-2"></div>
                         </div>
@@ -359,7 +363,7 @@
                 {% if data %}
                 <hr class="my-4">
 
-                <!-- Top Action Bar: Full Kit Download -->
+                <!-- Top Action Bar -->
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 p-3 rounded-4 bg-body-tertiary">
                     <span class="fw-bold text-success"><i class="bi bi-check-circle-fill"></i> <span data-i18n="kit_ready">તમારી કન્ટેન્ટ કિટ તૈયાર છે!</span></span>
                     <button class="btn btn-success btn-sm fw-bold rounded-pill px-3" onclick="downloadFullKit()">
@@ -367,11 +371,11 @@
                     </button>
                 </div>
                 
-                <!-- 5 Navigation Tabs -->
+                <!-- 6 Navigation Tabs -->
                 <ul class="nav nav-pills mb-4" id="creatorTabs" role="tablist">
                     <li class="nav-item">
                         <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-script" type="button">
-                            <i class="bi bi-file-earmark-text"></i> <span data-i18n="tab_script">૧. સ્ક્રિપ્ટ</span>
+                            <i class="bi bi-file-earmark-text"></i> <span data-i18n="tab_script">૧. Hooks & સ્ક્રિપ્ટ</span>
                         </button>
                     </li>
                     <li class="nav-item">
@@ -381,7 +385,7 @@
                     </li>
                     <li class="nav-item">
                         <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-media" type="button">
-                            <i class="bi bi-music-note-beamed"></i> <span data-i18n="tab_media">૩. Sounds & Memes ડાઉનલોડ</span>
+                            <i class="bi bi-music-note-beamed"></i> <span data-i18n="tab_media">૩. Sounds & Memes</span>
                         </button>
                     </li>
                     <li class="nav-item">
@@ -394,15 +398,45 @@
                             <i class="bi bi-hash"></i> <span data-i18n="tab_caption">૫. કૅપ્શન & હેશટેગ્સ</span>
                         </button>
                     </li>
+                    <li class="nav-item">
+                        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-checklist" type="button">
+                            <i class="bi bi-check2-square"></i> <span data-i18n="tab_checklist">૬. અપલોડ ચેકલિસ્ટ</span>
+                        </button>
+                    </li>
                 </ul>
 
                 <!-- Tab Contents -->
                 <div class="tab-content" id="creatorTabsContent">
                     
-                    <!-- TAB 1: SCRIPT -->
+                    <!-- TAB 1: HOOK A/B TESTER + SCRIPT + REMIX BUTTONS -->
                     <div class="tab-pane fade show active" id="tab-script">
+                        
+                        <!-- Hook A/B Tester Section -->
+                        <h6 class="fw-bold text-primary mb-2"><i class="bi bi-lightning-fill text-warning"></i> <span data-i18n="hook_ab_title">Hook A/B Tester — તમને ગમતો Hook પસંદ કરો (ક્લિક કરો):</span></h6>
+                        <div class="row g-2 mb-4">
+                            <div class="col-md-4">
+                                <div class="card hook-card selected-hook h-100 p-3 shadow-sm" onclick="selectHook(this, {{ data.hooks.suspense_hook | tojson }})">
+                                    <span class="badge bg-primary mb-1" style="width: fit-content;">🤔 Suspense / Question</span>
+                                    <p class="small fw-semibold mb-0">{{ data.hooks.suspense_hook }}</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card hook-card h-100 p-3 shadow-sm" onclick="selectHook(this, {{ data.hooks.comedy_hook | tojson }})">
+                                    <span class="badge bg-warning text-dark mb-1" style="width: fit-content;">😂 Comedy / Relatable</span>
+                                    <p class="small fw-semibold mb-0">{{ data.hooks.comedy_hook }}</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card hook-card h-100 p-3 shadow-sm" onclick="selectHook(this, {{ data.hooks.bold_hook | tojson }})">
+                                    <span class="badge bg-danger mb-1" style="width: fit-content;">🔥 Bold / Shocking</span>
+                                    <p class="small fw-semibold mb-0">{{ data.hooks.bold_hook }}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                            <span class="badge bg-warning text-dark fs-6">🎯 Hook: {{ data.hook }}</span>
+                            <span class="fw-bold text-secondary"><i class="bi bi-file-text"></i> <span data-i18n="full_script_label">સંપૂર્ણ સ્ક્રિપ્ટ:</span></span>
                             <div class="d-flex flex-wrap gap-2">
                                 <button class="btn btn-sm btn-dark" onclick="openTeleprompter()">
                                     <i class="bi bi-camera-reels-fill"></i> <span data-i18n="btn_teleprompter">શૂટિંગ મોડ</span>
@@ -418,9 +452,25 @@
                                 </button>
                             </div>
                         </div>
-                        <div class="p-4 content-box" id="fullScriptBox">🎯 Hook: {{ data.hook }}
+
+                        <!-- Script Box -->
+                        <div class="p-4 content-box mb-3" id="fullScriptBox">🎯 Hook: <span id="activeHookText">{{ data.hooks.suspense_hook }}</span>
 
 {{ data.script_body }}</div>
+
+                        <!-- One-Click Script Remix Buttons -->
+                        <div class="p-3 rounded-4 bg-body-tertiary d-flex flex-wrap align-items-center gap-2">
+                            <span class="small fw-bold text-muted me-1"><i class="bi bi-magic"></i> <span data-i18n="remix_label">સ્ક્રિપ્ટ બદલો (Remix):</span></span>
+                            <button type="button" class="btn btn-sm btn-outline-warning text-dark fw-semibold rounded-pill" onclick="remixScript('આ સ્ક્રિપ્ટમાં હજી વધુ કોમેડી અને ફની પંચલાઈન્સ ઉમેરો.')">
+                                😂 <span data-i18n="remix_comedy">વધુ કોમેડી ઉમેરો</span>
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-primary fw-semibold rounded-pill" onclick="remixScript('આ સ્ક્રિપ્ટને ટૂંકી અને ફાસ્ટ પેસ (ફક્ત 15 સેકન્ડની) બનાવો.')">
+                                ✂️ <span data-i18n="remix_short">સ્ક્રિપ્ટ ટૂંકી કરો (15 Sec)</span>
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-danger fw-semibold rounded-pill" onclick="remixScript('આ સ્ક્રિપ્ટને વધુ દેશી, કાઠિયાવાડી અને મજેદાર તળપદી બોલીમાં લખો.')">
+                                🔥 <span data-i18n="remix_desi">વધુ દેશી / કાઠિયાવાડી બનાવો</span>
+                            </button>
+                        </div>
                     </div>
 
                     <!-- TAB 2: AI VIDEO EDITING GUIDE -->
@@ -549,9 +599,163 @@
                         <div id="allHashtagsBox" class="p-3 bg-body-tertiary rounded-3 text-muted small">{{ data.hashtags | join(' ') }}</div>
                     </div>
 
+                    <!-- TAB 6: UPLOAD CHECKLIST & BEST TIME -->
+                    <div class="tab-pane fade" id="tab-checklist">
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <div class="card h-100 border-primary shadow-sm">
+                                    <div class="card-body">
+                                        <h6 class="fw-bold text-primary"><i class="bi bi-alarm-fill"></i> <span data-i18n="best_time_title">પોસ્ટ કરવાનો બેસ્ટ સમય:</span></h6>
+                                        <p class="mb-0 fw-semibold">{{ data.upload_strategy.best_time }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card h-100 border-success shadow-sm">
+                                    <div class="card-body">
+                                        <h6 class="fw-bold text-success"><i class="bi bi-image-fill"></i> <span data-i18n="cover_tip_title">કવર ફોટો ટિપ:</span></h6>
+                                        <p class="mb-0">{{ data.upload_strategy.cover_idea }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card border-warning mb-4 shadow-sm">
+                            <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                <div>
+                                    <h6 class="fw-bold text-warning mb-1"><i class="bi bi-pin-angle-fill"></i> <span data-i18n="pin_comment_title">કમેન્ટમાં પિન કરવા માટે (Pinned Comment):</span></h6>
+                                    <p class="mb-0 fw-semibold" id="pinnedCommentBox">{{ data.upload_strategy.pinned_comment }}</p>
+                                </div>
+                                <button class="btn btn-sm btn-warning text-dark fw-semibold" onclick="copyText('pinnedCommentBox')">
+                                    <i class="bi bi-clipboard"></i> <span data-i18n="btn_copy">કોપી</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <h5 class="fw-bold mb-3">✅ <span data-i18n="checklist_title">વિડિયો અપલોડ કરતા પહેલાની ચેકલિસ્ટ (ટિક કરો):</span></h5>
+                        <div class="list-group">
+                            {% for item in data.upload_strategy.checklist %}
+                            <label class="list-group-item d-flex gap-3 align-items-center py-3">
+                                <input class="form-check-input flex-shrink-0" type="checkbox" style="font-size: 1.3em;">
+                                <span class="fw-semibold">{{ item }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+
                 </div>
                 {% endif %}
 
+            </div>
+
+            <!-- SEO & AdSense Friendly FAQ Section -->
+            <div class="card border-0 rounded-4 shadow-sm mt-4 p-4">
+                <h4 class="fw-bold text-center mb-3" data-i18n="faq_heading">❓ વારંવાર પૂછાતા પ્રશ્નો (FAQ)</h4>
+                <div class="accordion accordion-flush" id="faqAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                ૧. શું AI Mega Creator Studio વાપરવું સંપૂર્ણપણે ફ્રી છે?
+                            </button>
+                        </h2>
+                        <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                હા, આ ટૂલ કન્ટેન્ટ ક્રિએટર્સ માટે 100% ફ્રી છે. તમે કોઈ પણ લોગિન કે ચાર્જ વગર Instagram Reels અને YouTube Shorts માટે સ્ક્રિપ્ટ, એડિટિંગ ગાઈડ અને હેશટેગ્સ બનાવી શકો છો.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                ૨. આમાં કઈ-કઈ ભાષાઓમાં સ્ક્રિપ્ટ બનાવી શકાય છે?
+                            </button>
+                        </h2>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                તમે શુદ્ધ ગુજરાતી, કાઠિયાવાડી / દેશી ગુજરાતી, હિન્દી (Hindi) અને અંગ્રેજી (English) એમ ચાર અલગ-અલગ શૈલીમાં સ્ક્રિપ્ટ અને કૅપ્શન જનરેટ કરી શકો છો.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                ૩. Hook A/B Tester અને Teleprompter મોડ કેવી રીતે ઉપયોગી છે?
+                            </button>
+                        </h2>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                Hook A/B Tester તમને એક જ વિડિયો માટે ૩ અલગ શરૂઆતની લાઈનો (Suspense, Comedy, Bold) આપે છે જેથી વ્યુઝ વધે, અને Teleprompter મોડથી તમે મોબાઈલ સામે જોઈને સરળતાથી ડાયલોગ વાંચી શકો છો.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- AdSense Required Footer -->
+<footer class="bg-dark text-light py-4 mt-4">
+    <div class="container text-center">
+        <h6 class="fw-bold mb-2">🎬 AI Mega Creator Studio</h6>
+        <p class="small text-secondary mb-3">Empowering Instagram Reels & YouTube Shorts Creators with AI Tools.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3 mb-3 small">
+            <a href="#" class="text-info text-decoration-none" data-bs-toggle="modal" data-bs-target="#aboutModal">About Us</a>
+            <span>|</span>
+            <a href="#" class="text-info text-decoration-none" data-bs-toggle="modal" data-bs-target="#privacyModal">Privacy Policy</a>
+            <span>|</span>
+            <a href="#" class="text-info text-decoration-none" data-bs-toggle="modal" data-bs-target="#termsModal">Terms & Conditions</a>
+            <span>|</span>
+            <a href="#" class="text-info text-decoration-none" data-bs-toggle="modal" data-bs-target="#contactModal">Contact Us</a>
+        </div>
+        <p class="small text-secondary mb-0">&copy; 2026 AI Mega Creator Studio. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<!-- Legal & Info Modals (For Google AdSense Compliance) -->
+<div class="modal fade" id="aboutModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title fw-bold">About Us</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body">
+                <p><strong>AI Mega Creator Studio</strong> is an all-in-one free AI productivity platform built for regional and global social media creators. Our goal is to help creators brainstorm viral hooks, write engaging scripts in Gujarati, Hindi, and English, plan video edits, and find royalty-free sound effects effortlessly.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="privacyModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title fw-bold">Privacy Policy</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body small">
+                <p><strong>1. Information Collection:</strong> We do not require user registration or collect personal identity details. Topics entered into the generator are processed via AI APIs solely to generate your requested script.</p>
+                <p><strong>2. Local Storage & Cookies:</strong> We use browser LocalStorage to save your preferred theme (Dark/Light), UI language, and recent script history locally on your device.</p>
+                <p><strong>3. Third-Party Advertising (Google AdSense):</strong> Third-party vendors, including Google, may use cookies to serve ads based on a user's prior visits to this website or other websites.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="termsModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title fw-bold">Terms & Conditions</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body small">
+                <p>All scripts and ideas generated by AI Mega Creator Studio are provided for creative inspiration. Users are responsible for reviewing content before publishing and ensuring compliance with copyright rules for any third-party audio or meme clips.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="contactModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title fw-bold">Contact Us</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body">
+                <p>Have feedback, feature suggestions, or business inquiries? Reach out to our creator support team:</p>
+                <p class="fw-bold text-primary mb-0"><i class="bi bi-envelope-fill"></i> support@aicreatorstudio.in</p>
             </div>
         </div>
     </div>
@@ -596,11 +800,11 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
-    // 1. Multi-language Dictionary + Quick Chips
+    // 1. Multi-language Dictionary
     const translations = {
         gu: {
             hero_title: "🎬 AI કન્ટેન્ટ અને એડિટિંગ મેગા સ્ટુડિયો",
-            hero_subtitle: "સ્ક્રિપ્ટ, એડિટિંગ ગાઈડ, Sounds, Memes, થમ્બનેલ, કૅપ્શન અને હેશટેગ્સ — બધું જ એક જ જગ્યાએ!",
+            hero_subtitle: "૩ વાયરલ Hooks, સ્ક્રિપ્ટ, એડિટિંગ ગાઈડ, Sounds, Memes, થમ્બનેલ અને અપલોડ ચેકલિસ્ટ — બધું જ એક જ જગ્યાએ!",
             btn_history: "History",
             history_title: "સેવ કરેલી જૂની સ્ક્રિપ્ટ્સ (છેલ્લી ૫)",
             btn_clear_hist: "બધી હિસ્ટ્રી સાફ કરો",
@@ -626,17 +830,24 @@
             opt_duo: "2 પાત્રો (દા.ત. મમ્મી-દીકરો)",
             opt_group: "3 કે તેથી વધુ પાત્રો",
             btn_generate: "સંપૂર્ણ કન્ટેન્ટ અને એડિટિંગ કિટ બનાવો",
-            loading_text: "AI સ્ક્રિપ્ટ, એડિટિંગ ગાઈડ, Sounds અને Memes તૈયાર કરી રહ્યું છે...",
+            loading_text: "AI ૩ Hooks, સ્ક્રિપ્ટ, એડિટિંગ ગાઈડ અને ચેકલિસ્ટ તૈયાર કરી રહ્યું છે...",
             kit_ready: "તમારી કન્ટેન્ટ કિટ તૈયાર છે!",
             btn_download_kit: "સંપૂર્ણ કિટ ડાઉનલોડ કરો (.TXT)",
-            btn_teleprompter: "શૂટિંગ મોડ",
-            tab_script: "૧. સ્ક્રિપ્ટ",
+            tab_script: "૧. Hooks & સ્ક્રિપ્ટ",
             tab_editing: "૨. એડિટિંગ ગાઈડ",
-            tab_media: "૩. Sounds & Memes ડાઉનલોડ",
+            tab_media: "૩. Sounds & Memes",
             tab_thumb: "૪. થમ્બનેલ",
             tab_caption: "૫. કૅપ્શન & હેશટેગ્સ",
+            tab_checklist: "૬. અપલોડ ચેકલિસ્ટ",
+            hook_ab_title: "Hook A/B Tester — તમને ગમતો Hook પસંદ કરો (ક્લિક કરો):",
+            full_script_label: "સંપૂર્ણ સ્ક્રિપ્ટ:",
+            btn_teleprompter: "શૂટિંગ મોડ",
             btn_copy: "કોપી",
             btn_listen: "સાંભળો",
+            remix_label: "સ્ક્રિપ્ટ બદલો (Remix):",
+            remix_comedy: "વધુ કોમેડી ઉમેરો",
+            remix_short: "સ્ક્રિપ્ટ ટૂંકી કરો (15 Sec)",
+            remix_desi: "વધુ દેશી / કાઠિયાવાડી બનાવો",
             head_editing: "સ્ટેપ-બાય-સ્ટેપ વિડિયો એડિટિંગ ગાઈડ:",
             th_time: "⏱️ સમય",
             th_cut: "🎥 કેમેરા Cut / Zoom",
@@ -650,11 +861,16 @@
             head_captions: "આકર્ષક કૅપ્શન (Captions):",
             head_hashtags: "ટ્રેન્ડિંગ હેશટેગ્સ:",
             btn_copy_all: "બધા કોપી કરો",
+            best_time_title: "પોસ્ટ કરવાનો બેસ્ટ સમય:",
+            cover_tip_title: "કવર ફોટો ટિપ:",
+            pin_comment_title: "કમેન્ટમાં પિન કરવા માટે (Pinned Comment):",
+            checklist_title: "વિડિયો અપલોડ કરતા પહેલાની ચેકલિસ્ટ (ટિક કરો):",
+            faq_heading: "❓ વારંવાર પૂછાતા પ્રશ્નો (FAQ)",
             copied_alert: "કોપી થઈ ગયું છે!"
         },
         hi: {
             hero_title: "🎬 AI कंटेंट और एडिटिंग मेगा स्टूडियो",
-            hero_subtitle: "स्क्रिप्ट, एडिटिंग गाइड, Sounds, Memes, थंबनेल, कैप्शन और हैशटैग — सब कुछ एक ही जगह!",
+            hero_subtitle: "३ वायरल Hooks, स्क्रिप्ट, एडिटिंग गाइड, Sounds, Memes, थंबनेल और अपलोड चेकलिस्ट — सब कुछ एक ही जगह!",
             btn_history: "History",
             history_title: "सेव की गई पुरानी स्क्रिप्ट (अंतिम ५)",
             btn_clear_hist: "सारी हिस्ट्री साफ़ करें",
@@ -680,17 +896,24 @@
             opt_duo: "2 किरदार (जैसे माँ और बेटा)",
             opt_group: "3 या अधिक किरदार",
             btn_generate: "पूरी कंटेंट और एडिटिंग किट बनाएं",
-            loading_text: "AI स्क्रिप्ट, एडिटिंग गाइड, Sounds और Memes तैयार कर रहा है...",
+            loading_text: "AI ३ Hooks, स्क्रिप्ट, एडिटिंग गाइड और चेकलिस्ट तैयार कर रहा है...",
             kit_ready: "आपकी कंटेंट किट तैयार है!",
             btn_download_kit: "पूरी किट डाउनलोड करें (.TXT)",
-            btn_teleprompter: "शूटिंग मोड",
-            tab_script: "१. स्क्रिप्ट",
+            tab_script: "१. Hooks & स्क्रिप्ट",
             tab_editing: "२. एडिटिंग गाइड",
-            tab_media: "३. Sounds & Memes डाउनलोड",
+            tab_media: "३. Sounds & Memes",
             tab_thumb: "४. थंबनेल",
             tab_caption: "५. कैप्शन और हैशटैग",
+            tab_checklist: "६. अपलोड चेकलिस्ट",
+            hook_ab_title: "Hook A/B Tester — अपना पसंदीदा Hook चुनें (क्लिक करें):",
+            full_script_label: "पूरी स्क्रिप्ट:",
+            btn_teleprompter: "शूटिंग मोड",
             btn_copy: "कॉपी",
             btn_listen: "सुनें",
+            remix_label: "स्क्रिप्ट बदलें (Remix):",
+            remix_comedy: "और कॉमेडी जोड़ें",
+            remix_short: "स्क्रिप्ट छोटी करें (15 Sec)",
+            remix_desi: "और देसी अंदाज में लिखें",
             head_editing: "स्टेप-बाय-स्टेप वीडियो एडिटिंग गाइड:",
             th_time: "⏱️ समय",
             th_cut: "🎥 कैमरा Cut / Zoom",
@@ -704,11 +927,16 @@
             head_captions: "आकर्षक कैप्शन (Captions):",
             head_hashtags: "ट्रेंडिंग हैशटैग:",
             btn_copy_all: "सभी कॉपी करें",
+            best_time_title: "पोस्ट करने का बेस्ट समय:",
+            cover_tip_title: "कवर फोटो टिप:",
+            pin_comment_title: "कमेंट में पिन करने के लिए (Pinned Comment):",
+            checklist_title: "वीडियो अपलोड करने से पहले की चेकलिस्ट:",
+            faq_heading: "❓ अक्सर पूछे जाने वाले प्रश्न (FAQ)",
             copied_alert: "कॉपी हो गया है!"
         },
         en: {
             hero_title: "🎬 AI Content & Editing Mega Studio",
-            hero_subtitle: "Script, Editing Guide, Sounds, Memes, Thumbnail, Captions & Hashtags — All in One Place!",
+            hero_subtitle: "3 Viral Hooks, Script, Editing Guide, Sounds, Memes, Thumbnail & Upload Checklist — All in One Place!",
             btn_history: "History",
             history_title: "Saved Script History (Last 5)",
             btn_clear_hist: "Clear All History",
@@ -734,17 +962,24 @@
             opt_duo: "2 Characters (e.g. Mom & Son)",
             opt_group: "3 or More Characters",
             btn_generate: "Generate Complete Content & Editing Kit",
-            loading_text: "AI is generating script, editing guide, sounds & memes...",
+            loading_text: "AI is generating 3 hooks, script, editing guide & checklist...",
             kit_ready: "Your Content Kit is Ready!",
             btn_download_kit: "Download Full Kit (.TXT)",
-            btn_teleprompter: "Shooting Mode",
-            tab_script: "1. Script",
+            tab_script: "1. Hooks & Script",
             tab_editing: "2. Editing Guide",
             tab_media: "3. Sounds & Memes",
             tab_thumb: "4. Thumbnail",
             tab_caption: "5. Captions & Hashtags",
+            tab_checklist: "6. Upload Checklist",
+            hook_ab_title: "Hook A/B Tester — Click to select your favorite Hook:",
+            full_script_label: "Complete Script:",
+            btn_teleprompter: "Shooting Mode",
             btn_copy: "Copy",
             btn_listen: "Listen",
+            remix_label: "Remix Script:",
+            remix_comedy: "Make it Funnier",
+            remix_short: "Make it Shorter (15 Sec)",
+            remix_desi: "More Desi / Local Style",
             head_editing: "Step-by-Step Video Editing Guide:",
             th_time: "⏱️ Time",
             th_cut: "🎥 Camera Cut / Zoom",
@@ -758,6 +993,11 @@
             head_captions: "Engaging Captions:",
             head_hashtags: "Trending Hashtags:",
             btn_copy_all: "Copy All",
+            best_time_title: "Best Time to Post:",
+            cover_tip_title: "Cover Photo Tip:",
+            pin_comment_title: "Pinned Comment Idea:",
+            checklist_title: "Pre-Upload Checklist (Tick to verify):",
+            faq_heading: "❓ Frequently Asked Questions (FAQ)",
             copied_alert: "Copied to clipboard!"
         }
     };
@@ -783,7 +1023,6 @@
             topicBox.placeholder = dict.placeholder_topic;
         }
 
-        // Render Quick Topic Chips
         const chipsList = document.getElementById('chipsList');
         if (chipsList && dict.chips) {
             chipsList.innerHTML = '';
@@ -818,7 +1057,7 @@
     }
     if (localStorage.getItem('theme') === 'dark') toggleTheme();
 
-    // 3. Loading Spinner
+    // 3. Loading Spinner & Remix Submit
     function showLoader() {
         const btn = document.getElementById('submitBtn');
         const msg = translations[currentLang].loading_text;
@@ -826,7 +1065,20 @@
         btn.disabled = true;
     }
 
-    // 4. Copy & Share Functions
+    function remixScript(instruction) {
+        document.getElementById('remixInput').value = instruction;
+        showLoader();
+        document.getElementById('creatorForm').submit();
+    }
+
+    // 4. Hook A/B Tester Selection
+    function selectHook(cardElement, hookText) {
+        document.querySelectorAll('.hook-card').forEach(c => c.classList.remove('selected-hook'));
+        cardElement.classList.add('selected-hook');
+        document.getElementById('activeHookText').innerText = hookText;
+    }
+
+    // 5. Copy, WhatsApp & Audio Functions
     function copyText(elementId) {
         const text = document.getElementById(elementId).innerText;
         navigator.clipboard.writeText(text);
@@ -848,7 +1100,7 @@
         window.speechSynthesis.speak(utterance);
     }
 
-    // 5. Teleprompter Shooting Mode Logic
+    // 6. Teleprompter Shooting Mode
     let tpInterval = null;
     let tpSpeed = 1;
     let tpFontSize = 32;
@@ -895,7 +1147,7 @@
         document.getElementById('teleprompterScrollArea').style.fontSize = tpFontSize + 'px';
     }
 
-    // 6. Save History & Download Full Kit (.TXT)
+    // 7. Save History & Download Full Kit (.TXT)
     const generatedKit = {{ data_json | tojson | safe if data_json else 'null' }};
     const submittedTopic = {{ form_data.get('topic', '') | tojson | safe }};
 
@@ -906,16 +1158,15 @@
 
     if (generatedKit && submittedTopic) {
         let hist = JSON.parse(localStorage.getItem('creatorHistory') || '[]');
-        // Avoid duplicate save on page reload
-        if (!hist.length || hist[0].hook !== generatedKit.hook) {
+        if (!hist.length || hist[0].script_body !== generatedKit.script_body) {
             hist.unshift({
                 topic: submittedTopic,
                 date: new Date().toLocaleDateString(),
-                hook: generatedKit.hook,
+                hook: generatedKit.hooks.suspense_hook,
                 script_body: generatedKit.script_body,
                 hashtags: generatedKit.hashtags.join(' ')
             });
-            hist = hist.slice(0, 5); // Keep last 5
+            hist = hist.slice(0, 5);
             localStorage.setItem('creatorHistory', JSON.stringify(hist));
         }
     }
@@ -966,11 +1217,12 @@
 
     function downloadFullKit() {
         if (!generatedKit) return;
+        const selectedHook = document.getElementById('activeHookText').innerText;
         let content = `========================================\n`;
         content += `🎬 AI MEGA CREATOR STUDIO - CONTENT KIT\n`;
         content += `Topic: ${submittedTopic}\n`;
         content += `========================================\n\n`;
-        content += `🎯 HOOK:\n${generatedKit.hook}\n\n`;
+        content += `🎯 SELECTED HOOK:\n${selectedHook}\n\n`;
         content += `📜 SCRIPT:\n${generatedKit.script_body}\n\n`;
         content += `----------------------------------------\n`;
         content += `✂️ EDITING GUIDE:\n`;
@@ -981,7 +1233,9 @@
         content += `🖼️ THUMBNAIL:\nText: ${generatedKit.thumbnail_text}\nConcept: ${generatedKit.thumbnail_concept}\nAI Prompt: ${generatedKit.ai_image_prompt}\n\n`;
         content += `----------------------------------------\n`;
         content += `✍️ CAPTIONS:\n${generatedKit.captions.join('\n\n')}\n\n`;
-        content += `#️⃣ HASHTAGS:\n${generatedKit.hashtags.join(' ')}\n`;
+        content += `#️⃣ HASHTAGS:\n${generatedKit.hashtags.join(' ')}\n\n`;
+        content += `----------------------------------------\n`;
+        content += `✅ UPLOAD STRATEGY:\nBest Time: ${generatedKit.upload_strategy.best_time}\nPinned Comment: ${generatedKit.upload_strategy.pinned_comment}\n`;
 
         const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
         const link = document.createElement('a');
